@@ -121,3 +121,16 @@ app.*.symbols
 !**/ios/**/default.perspectivev3
 !/packages/flutter_tools/test/data/dart_dependencies_test/**/.packages
 !/dev/ci/**/Gemfile.lock
+
+# App dependencies, local tooling and Firebase configuration
+!/pubspec.lock
+.idea/
+*.iml
+.env
+.env.*
+google-services.json
+GoogleService-Info.plist
+firebase_options*.dart
+*service-account*.json
+*firebase-adminsdk*.json
+*.keystore
