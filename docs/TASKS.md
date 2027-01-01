@@ -70,6 +70,8 @@ Branch: `feature/integration`
 
 Profile (proposed): use the Firebase Auth `displayName` and `email`, with no extra collection.
 
+The Security Rules require exactly these five fields. Write `createdAt` and `updatedAt` with `FieldValue.serverTimestamp()`, cancel by changing `status`, and filter lists with `where('userId', isEqualTo: uid)`.
+
 **Open decision:** our proposal says a cancelled registration is reactivated on re-registration (BR05) and also removed from Firestore (FR08). The fields above assume we keep the record and mark it `cancelled`. If we agree, explain the change in the report and confirm it with the lecturer.
 
 ## Everyone

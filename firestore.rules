@@ -1,0 +1,63 @@
+rules_version = '2';
+
+// Anything not allowed here is denied.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // request.time is the server clock, so changing the phone time has no effect.
+    function beforeDeadline(eventId) {
+      return request.time < get(/databases/$(database)/documents/events/$(eventId))
+          .data.registrationDeadline;
+    }
+
+    // Events are added in the Firebase console, never by the app.
+    match /events/{eventId} {
+      allow read: if signedIn();
+    }
+
+    // Document ID is userId_eventId, so each student has one record per event.
+    match /registrations/{registrationId} {
+
+      // Checked by ID so the transaction can look for a record that does not exist yet.
+      allow get: if signedIn()
+          && registrationId.split('_')[0] == request.auth.uid;
+
+      // Queries must filter with where('userId', isEqualTo: uid).
+      allow list: if signedIn() && resource.data.userId == request.auth.uid;
+
+      allow create: if signedIn()
+          && request.resource.data.keys().hasOnly(
+              ['userId', 'eventId', 'status', 'createdAt', 'updatedAt'])
+          && request.resource.data.keys().hasAll(
+              ['userId', 'eventId', 'status', 'createdAt', 'updatedAt'])
+          && request.resource.data.userId == request.auth.uid
+          && registrationId == request.auth.uid + '_' + request.resource.data.eventId
+          && request.resource.data.status == 'active'
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time
+          && beforeDeadline(request.resource.data.eventId);
+
+      // Only two changes are allowed: cancel, or register again before the deadline.
+      allow update: if signedIn()
+          && resource.data.userId == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['status', 'updatedAt'])
+          && request.resource.data.updatedAt == request.time
+          && (
+            (resource.data.status == 'active'
+                && request.resource.data.status == 'cancelled')
+            ||
+            (resource.data.status == 'cancelled'
+                && request.resource.data.status == 'active'
+                && beforeDeadline(resource.data.eventId))
+          );
+
+      // Cancelling keeps the record, so nothing is deleted.
+      allow delete: if false;
+    }
+  }
+}
