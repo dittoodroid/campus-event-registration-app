@@ -10,7 +10,7 @@
 | Event list and event details (FR04, FR05) | Firdaus | Merged |
 | Sign-up, login, logout, profile (FR01-FR03) | Abbas | To do |
 | Registration and My Registrations (FR06-FR08) | Hazim | To do |
-| Security Rules, integration, testing | Adib | To do |
+| Security Rules and bottom tabs (not yet deployed), integration, testing | Adib | In progress |
 
 ## Suggested dates
 
@@ -56,9 +56,9 @@ Merged. Remaining:
 
 Branch: `feature/integration`
 
-- [ ] `firestore.rules`: signed-in users only, own registrations only, deadline checked with server time
+- [x] `firestore.rules`: signed-in users only, own registrations only, deadline checked with server time
 - [ ] Prove the rules in the Firebase Rules Playground
-- [ ] Bottom navigation: Events, My Registrations, Profile
+- [x] Bottom navigation: Events, My Registrations, Profile
 - [ ] Shared error and offline messages
 - [ ] Run TC01-TC06 and fix bugs
 
