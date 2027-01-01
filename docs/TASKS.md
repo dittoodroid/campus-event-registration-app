@@ -10,7 +10,7 @@
 | Event list and event details (FR04, FR05) | Firdaus | Merged |
 | Sign-up, login, logout, profile (FR01-FR03) | Abbas | To do |
 | Registration and My Registrations (FR06-FR08) | Hazim | To do |
-| Security Rules, integration, testing | Adib | To do |
+| Security Rules and bottom tabs (not yet deployed), integration, testing | Adib | In progress |
 
 ## Suggested dates
 
@@ -56,9 +56,9 @@ Merged. Remaining:
 
 Branch: `feature/integration`
 
-- [ ] `firestore.rules`: signed-in users only, own registrations only, deadline checked with server time
+- [x] `firestore.rules`: signed-in users only, own registrations only, deadline checked with server time
 - [ ] Prove the rules in the Firebase Rules Playground
-- [ ] Bottom navigation: Events, My Registrations, Profile
+- [x] Bottom navigation: Events, My Registrations, Profile
 - [ ] Shared error and offline messages
 - [ ] Run TC01-TC06 and fix bugs
 
@@ -70,7 +70,15 @@ Branch: `feature/integration`
 
 Profile (proposed): use the Firebase Auth `displayName` and `email`, with no extra collection.
 
-**Open decision:** our proposal says a cancelled registration is reactivated on re-registration (BR05) and also removed from Firestore (FR08). The fields above assume we keep the record and mark it `cancelled`. If we agree, explain the change in the report and confirm it with the lecturer.
+The Security Rules require exactly these five fields. Write `createdAt` and `updatedAt` with `FieldValue.serverTimestamp()`, cancel by changing `status`, and filter lists with `where('userId', isEqualTo: uid)`.
+
+**Cancellation (decided): soft-cancel, following BR05.**
+
+- Cancel sets `status` to `cancelled`. The record is not deleted.
+- My Registrations shows only `active` records.
+- Registering again before the deadline sets the same record back to `active`.
+
+FR08 in our proposal says the registration is removed from Firestore, so explain this change in Section 2 of the report and confirm it with the lecturer.
 
 ## Everyone
 

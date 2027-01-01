@@ -3,7 +3,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'firebase_options.dart';
-import 'screens/event_list_screen.dart';
+import 'screens/home_screen.dart';
 import 'screens/catalogue_sign_in.dart';
 
 Future<void> main() async {
@@ -45,7 +45,7 @@ class MainApp extends StatelessWidget {
             body: Center(child: CircularProgressIndicator()),
           );
         } else if (snapshot.hasData) {
-          home = const EventListScreen();
+          home = const HomeScreen();
         } else {
           home = CatalogueSignIn(signIn: signIn);
         }
