@@ -1,6 +1,16 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  debugPrint('Firebase connected: ${Firebase.app().options.projectId}');
+
   runApp(const MainApp());
 }
 
@@ -10,8 +20,13 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
+      debugShowCheckedModeBanner: false,
       title: 'Campus Events',
-      home: Scaffold(body: Center(child: Text('Campus Events'))),
+      home: Scaffold(
+        body: Center(
+          child: Text('Campus Events'),
+        ),
+      ),
     );
   }
 }
